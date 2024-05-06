@@ -13,8 +13,11 @@
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.initrd.kernelModules = [ "amdgpu" ];
-  virtualisation.docker.enable = true;
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+    defaultNetwork.settings.dns_enabled = true;
+  };
 
   # The global useDHCP flag is deprecated, therefore explicitly set to false here.
   # Per-interface useDHCP will be mandatory in the future, so this generated config
@@ -30,7 +33,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
      # The lines below should be either separated into their own file or install using something like home-manager
-     firefox-wayland thunderbird-wayland
+     firefox-wayland thunderbird
      # firefox thunderbird
      keepassxc
      sshfs
