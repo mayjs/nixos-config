@@ -1,8 +1,6 @@
-{ pkgs,...}:
-
-{
+{pkgs, ...}: {
   imports = [
-    ../modules/misc 
+    ../modules/misc
     ../modules/wayland.nix
     ../modules/printing.nix
     ../modules/sshd.nix
@@ -32,16 +30,20 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-     # The lines below should be either separated into their own file or install using something like home-manager
-     firefox-wayland thunderbird
-     # firefox thunderbird
-     keepassxc
-     sshfs
+    # The lines below should be either separated into their own file or install using something like home-manager
+    firefox
+    thunderbird
+    keepassxc
+    sshfs
 
-     wayfire
-     wf-config
-     grim wofi
-     waybar
+    wayfire
+    wf-config
+    grim
+    wofi
+    waybar
+
+    libreoffice-qt6
+    freecad-wayland
   ];
 
   networking.firewall.enable = false;
@@ -53,7 +55,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "20.09"; # Did you read the comment?
-
-  # Enable crypto
-  security.pam.enableEcryptfs = true;
 }

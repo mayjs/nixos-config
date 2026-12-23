@@ -9,7 +9,7 @@ in {
   imports =
     [
       ../../desktops/xdg-mime-apps.nix
-      ../../programs/neovim
+      # ../../programs/neovim # Disabled as of 2025-12-14 - using helix instead
       ../../programs/helix
       ../../programs/shells/bash.nix
       ../../programs/terminals/ghostty.nix
@@ -64,11 +64,13 @@ in {
     direnv
 
     joplin-desktop
+
+    kdePackages.okular
   ];
 
   programs.firefox = {
     enable = true;
-    package = pkgs.firefox-wayland;
+    package = pkgs.firefox;
   };
 
   programs.git = {

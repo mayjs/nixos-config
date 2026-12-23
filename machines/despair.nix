@@ -1,8 +1,6 @@
-{ pkgs,...}:
-
-{
+{pkgs, ...}: {
   imports = [
-    ../modules/misc 
+    ../modules/misc
     ../modules/hardware/amdgpu.nix
     ../modules/hardware/vial_keyboards.nix
     ../modules/wayland.nix
@@ -18,7 +16,7 @@
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.initrd.kernelModules = [ "amdgpu" ];
+  boot.initrd.kernelModules = ["amdgpu"];
   virtualisation.docker.enable = true;
 
   # The global useDHCP flag is deprecated, therefore explicitly set to false here.
@@ -32,16 +30,17 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-     # The lines below should be either separated into their own file or install using something like home-manager
-     firefox-wayland thunderbird
-     # firefox thunderbird
-     keepassxc
-     sshfs
+    # The lines below should be either separated into their own file or install using something like home-manager
+    firefox
+    thunderbird
+    keepassxc
+    sshfs
 
-     wayfire
-     wf-config
-     grim wofi
-     waybar
+    wayfire
+    wf-config
+    grim
+    wofi
+    waybar
   ];
 
   networking.firewall.enable = false;
