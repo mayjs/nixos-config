@@ -57,8 +57,6 @@ in {
     nerd-fonts.iosevka
     nerd-fonts.victor-mono
 
-    vscode
-
     gnome-keyring
 
     direnv
@@ -75,8 +73,10 @@ in {
 
   programs.git = {
     enable = true;
-    userName = "Johannes May";
-    userEmail = "johannes@may-se.de";
+    settings = {
+      user.name = "Johannes May";
+      user.email = "johannes@may-se.de";
+    };
   };
 
   programs.alacritty = {
