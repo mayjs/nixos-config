@@ -7,7 +7,7 @@
     ../modules/gaming.nix
     ../modules/default-users.nix
     ../modules/caps2esc.nix
-    ../modules/gnome.nix
+    ../modules/niri.nix
     ../modules/fingerprint-reader.nix
   ];
 

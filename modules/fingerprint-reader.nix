@@ -71,4 +71,7 @@
   # Fingerprint as a "sufficient" alternative; falls back to the password prompt
   security.pam.services.sudo.fprintAuth = true;
   security.pam.services.polkit-1.fprintAuth = true;
+  # niri session: DMS greeter (greetd) and DMS lock screen (falls back to the login service)
+  security.pam.services.greetd.fprintAuth = true;
+  security.pam.services.login.fprintAuth = true;
 }

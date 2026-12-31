@@ -8,6 +8,6 @@
     keyMap = "us";
   };
   # Configure keymap in X11
-  services.xserver.xkb.layout = "de,us";
-  services.xserver.xkb.variant = "us";
+  services.xserver.xkb.layout = "eu";
+  services.xserver.xkb.variant = "";
 } 

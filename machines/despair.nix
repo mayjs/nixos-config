@@ -10,7 +10,7 @@
     ../modules/gaming.nix
     ../modules/default-users.nix
     #../modules/plasma.nix
-    ../modules/gnome.nix
+    ../modules/niri.nix
     ../modules/virt-manager.nix
     ../modules/scanning.nix
   ];

@@ -15,6 +15,7 @@ in {
       ../../mounts/photos_nas.nix
       ../../mounts/music_nas.nix
       ../../desktops/gnome/nautilus/scripts.nix
+      ../../desktops/wms/niri
       ../../toolsets/cli_repo_management
     ]
     ++ lib.optionals (system-name == "despair") [
@@ -108,8 +109,7 @@ in {
   #   extraConfigFiles = [ "~/.config/credentials/mopidy.conf" ];
   # };
 
-  services.pasystray.enable = true;
-  services.network-manager-applet.enable = true;
+  # Audio and network are handled by DankMaterialShell
 
   home.sessionVariables = {
     PATH = "$PATH:$HOME/.gem/ruby/2.5.0/bin:$HOME/Utility:$HOME/.bin:$HOME/.programs/adb/platform-tools/:$HOME/.gwt2.8.1/:$HOME/.pub-cache/bin:/home/may/.cargo/bin:/home/may/go/bin:${local-scripts}";
