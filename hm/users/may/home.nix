@@ -9,8 +9,7 @@ in {
   imports =
     [
       ../../desktops/xdg-mime-apps.nix
-      # ../../programs/neovim # Disabled as of 2025-12-14 - using helix instead
-      ../../programs/helix
+      ../../programs/neovim
       ../../programs/shells/bash.nix
       ../../programs/terminals/ghostty.nix
       ../../mounts/photos_nas.nix
@@ -114,10 +113,10 @@ in {
 
   home.sessionVariables = {
     PATH = "$PATH:$HOME/.gem/ruby/2.5.0/bin:$HOME/Utility:$HOME/.bin:$HOME/.programs/adb/platform-tools/:$HOME/.gwt2.8.1/:$HOME/.pub-cache/bin:/home/may/.cargo/bin:/home/may/go/bin:${local-scripts}";
-    VISUAL = "vim";
+    VISUAL = "nvim";
     TERMINAL = "alacritty";
     SWT_GTK3 = "0";
-    EDITOR = "vim";
+    EDITOR = "nvim";
     GOPATH = "$HOME/go:$GOPATH";
     # export KICAD_SYMBOL_DIR = /usr/share/kicad/library/ # TODO: Fixme for nixos
     # BROWSER = $(which firefox)
