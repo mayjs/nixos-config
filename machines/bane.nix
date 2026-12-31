@@ -8,9 +8,11 @@
     ../modules/default-users.nix
     ../modules/caps2esc.nix
     ../modules/gnome.nix
+    ../modules/fingerprint-reader.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;
@@ -22,7 +24,7 @@
   # replicates the default behaviour.
   networking.useDHCP = false;
   networking.interfaces.enp0s31f6.useDHCP = true;
-  networking.interfaces.wlp6s0.useDHCP = true;
+  networking.interfaces.wlp3s0.useDHCP = true;
   networking.networkmanager.enable = true;
 
   programs.dconf.enable = true;
